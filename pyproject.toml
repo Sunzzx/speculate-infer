@@ -4,10 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "speculate-infer"
-version = "0.1.0"
-description = "Clean-room speculative token sampling and draft-model verification engine with tree-based speculative acceptance, top-k temperature alignment, and KV-cache recycling."
+version = "0.2.0"
+description = "Speculative token sampling and draft-model verification engine with tree-based acceptance, residual resampling, and KV-cache-friendly metrics."
 readme = "README.md"
 authors = [{ name = "Ayush Kandwal (Sunzzx)", email = "ayushkandwal2007@gmail.com" }]
 license = { text = "MIT" }
 requires-python = ">=3.9"
 dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
